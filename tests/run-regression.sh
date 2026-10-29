@@ -7,4 +7,4 @@ rm -rf tmp && mkdir tmp
 for f in availability types sampleData; do cp ../src/$f.ts tmp/; done
 sed -i "s#from './types'#from './types.ts'#; s#from './sampleData'#from './sampleData.ts'#" tmp/availability.ts
 trap 'rm -rf tmp' EXIT
-node --test --test-reporter=spec availability.regression.test.mjs
+node --test --test-reporter=spec "$@" availability.regression.test.mjs
