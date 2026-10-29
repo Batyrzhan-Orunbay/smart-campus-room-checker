@@ -26,7 +26,7 @@ function overlapsExisting(start: number, end: number, room: Room): boolean {
   const ordered = room.bookings.sort((a, b) => a.start - b.start);
   // Touching endpoints are allowed: [a,b) and [b,c) do NOT overlap.
   return ordered.some(
-    (b) => start < b.end && end > b.start,
+    (b) => start <= b.end && end >= b.start,
   );
 }
 
