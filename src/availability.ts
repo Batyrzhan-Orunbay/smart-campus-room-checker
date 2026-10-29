@@ -22,10 +22,9 @@ export function parseMinutes(value: string, max: number = MINUTES_PER_DAY): Pars
 }
 
 function overlapsExisting(start: number, end: number, room: Room): boolean {
-  // Check bookings in time order so the earliest conflict is found first.
-  const ordered = room.bookings.sort((a, b) => a.start - b.start);
   // Touching endpoints are allowed: [a,b) and [b,c) do NOT overlap.
-  return ordered.some(
+  // Read-only: .some() never reorders room.bookings (AC5). No sort is needed for a Boolean.
+  return room.bookings.some(
     (b) => start < b.end && end > b.start,
   );
 }
