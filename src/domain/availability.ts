@@ -1,25 +1,8 @@
-import type { Room, IntervalCheck, AvailabilityResult } from './types';
-import { MAX_BOOKING_MINUTES, MINUTES_PER_DAY } from './sampleData';
+import type { Room, IntervalCheck, AvailabilityResult } from '@/types';
+import { MAX_BOOKING_MINUTES, MINUTES_PER_DAY } from './rules';
 
-export type ParsedTime =
-  | { status: 'empty' }
-  | { status: 'invalid' }
-  | { status: 'ok'; minutes: number };
-
-/**
- * Turns the text of a number field into whole minutes after midnight.
- * 'empty' (nothing typed) and 'invalid' (negative, decimal, text, too large)
- * are kept apart so the UI can show the right message for each.
- */
-export function parseMinutes(value: string, max: number = MINUTES_PER_DAY): ParsedTime {
-  const text = value.trim();
-  if (text === '') return { status: 'empty' };
-  if (!/^\d+$/.test(text)) return { status: 'invalid' };
-  const minutes = Number(text);
-  return Number.isSafeInteger(minutes) && minutes <= max
-    ? { status: 'ok', minutes }
-    : { status: 'invalid' };
-}
+// Booking/availability rules AC1-AC5 (moved unchanged from src/availability.ts).
+// Uses only the bookings of the room passed in, so another room's data can never be checked.
 
 function overlapsExisting(start: number, end: number, room: Room): boolean {
   // Touching endpoints are allowed: [a,b) and [b,c) do NOT overlap.

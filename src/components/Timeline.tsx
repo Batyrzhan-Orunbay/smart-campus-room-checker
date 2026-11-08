@@ -1,6 +1,6 @@
 import type { Room } from '@/types';
-import { formatTime } from '@/availability';
-import { MINUTES_PER_DAY } from '@/sampleData';
+import { formatTime } from '@/domain/availability';
+import { MINUTES_PER_DAY } from '@/domain/rules';
 
 interface TimelineProps {
   room: Room;
@@ -17,7 +17,7 @@ export default function Timeline({ room, candidateStart, candidateEnd, currentMi
 
   return (
     <div className="mt-4">
-      <div className="flex items-center justify-between mb-2">
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
         <h4 className="text-sm font-semibold text-slate-700">Today&rsquo;s schedule</h4>
         <div className="flex items-center gap-3 text-[11px] text-slate-500">
           <span className="flex items-center gap-1">
