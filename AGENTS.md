@@ -18,7 +18,7 @@ midnight (540 = 09:00). The app only checks; it never creates or saves a booking
   - `filters.ts` capacity/equipment filtering, `nextSelection()`
   - `checkerState.ts` pure reducer for all page state
 - `src/components/` - presentation only; no business rules here.
-- `tests/unit/*.test.ts` - Vitest-syntax tests; `tests/support/` runs the same files on Node's test runner.
+- `tests/unit/*.test.ts` - Vitest-syntax tests run on Node's test runner via `tests/support/` (Vitest is not installed).
 - `tests/ui/` - browser behaviour test (Playwright + Chromium).
 
 ## Acceptance criteria (must stay true after every change)
@@ -40,8 +40,8 @@ npm run dev     # http://localhost:5173
 ## Safe commands (agents may run these without asking)
 | Command | Purpose |
 |---|---|
-| `npm test` | all unit/integration tests with Vitest |
-| `npm run test:node` | same tests on Node's built-in runner (Node >= 22.18, no install needed) |
+| `npm test` | all unit/integration tests on Node's built-in runner (Node >= 22.18) |
+| `npm run check:lock` | verify package.json and package-lock.json agree; must pass before proposing any change |
 | `npm run test:ui` | browser behaviour test (needs Playwright + Chromium) |
 | `npm run typecheck` | TypeScript, no emit |
 | `npm run lint` | ESLint |
@@ -55,7 +55,7 @@ npm run dev     # http://localhost:5173
 - Smallest change that solves the stated problem; at most one design pattern per change, with a written justification.
 
 ## Test expectations
-- Run `npm run test:node` (or `npm test`) before AND after every change and report the real totals.
+- Run `npm test` and `npm run check:lock` before AND after every change and report the real totals.
 - A bug fix starts with a test that fails on the old code.
 - Never delete, skip or weaken an existing assertion to make a change pass.
 - If a check could not be run, say so explicitly; never claim a result you did not see.

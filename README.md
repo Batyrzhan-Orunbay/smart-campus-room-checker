@@ -6,7 +6,7 @@ Times are integer minutes after midnight (540 = 09:00). No login, payments, live
 
 ## Setup and run
 ```bash
-npm install
+npm ci            # reproducible install from package-lock.json
 npm run dev        # http://localhost:5173
 npm run build      # production build
 npm run typecheck  # tsc --noEmit -p tsconfig.app.json
@@ -15,9 +15,13 @@ npm run typecheck  # tsc --noEmit -p tsconfig.app.json
 ## Tests
 | Command | What it runs | Needs |
 |---|---|---|
-| `npm test` | All unit + integration tests with **Vitest** (`tests/unit/*.test.ts`) | `npm install` |
-| `npm run test:node` | The same test files on Node's built-in runner (adapter in `tests/support/`) | Node >= 22.18, no install |
-| `npm run test:ui` | UI behaviour test: builds the app and drives it in headless Chromium (Playwright) | `playwright` + `npx playwright install chromium` |
+| `npm test` | All unit + integration tests (`tests/unit/*.test.ts`) on Node's built-in runner | Node >= 22.18, no extra packages |
+| `npm run check:lock` | Fails if `package.json` and `package-lock.json` disagree (so `npm ci` would refuse to install) | Node |
+| `npm run test:ui` | UI behaviour test: builds the app and drives it in headless Chromium | `playwright` + Chromium available on the machine (not a project dependency); see AGENTS.md |
+
+The test files use Vitest syntax (`describe/it/expect`) through a small adapter in `tests/support/`.
+Vitest itself is not a dependency: adding it is a dependency change that needs approval and must update
+`package-lock.json` (`npm install -D vitest@2.1.9`), after which `npx vitest run` executes the same files.
 
 Test files: `ac-regression.test.ts` (34 original Lesson #07 checks), `p09-regression.test.ts` (9 Practice #09 tests),
 `filters.test.ts` (catalog, F1-F4), `validation.test.ts`, `integration.test.ts` (filters -> selection -> check, F5),
