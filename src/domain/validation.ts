@@ -1,6 +1,20 @@
 import type { AvailabilityResult } from '@/types';
 import { LAST_MINUTE_OF_DAY, MINUTES_PER_DAY } from './rules';
 
+type ParsedWholeNumber = { status: 'empty' } | { status: 'invalid' } | { status: 'ok'; value: number };
+
+/**
+ * Shared parsing for every numeric text field (A5 Task 3: replaces two copies of the same conditionals).
+ * 'empty' = nothing typed; 'invalid' = sign, decimal point, letters, unsafe size, or outside [min, max].
+ */
+function parseWholeNumber(value: string, min: number, max: number): ParsedWholeNumber {
+  const text = value.trim();
+  if (text === '') return { status: 'empty' };
+  if (!/^\d+$/.test(text)) return { status: 'invalid' };
+  const n = Number(text);
+  return Number.isSafeInteger(n) && n >= min && n <= max ? { status: 'ok', value: n } : { status: 'invalid' };
+}
+
 export type ParsedTime =
   | { status: 'empty' }
   | { status: 'invalid' }
@@ -12,13 +26,8 @@ export type ParsedTime =
  * are kept apart so the UI can show the right message for each.
  */
 export function parseMinutes(value: string, max: number = MINUTES_PER_DAY): ParsedTime {
-  const text = value.trim();
-  if (text === '') return { status: 'empty' };
-  if (!/^\d+$/.test(text)) return { status: 'invalid' };
-  const minutes = Number(text);
-  return Number.isSafeInteger(minutes) && minutes <= max
-    ? { status: 'ok', minutes }
-    : { status: 'invalid' };
+  const n = parseWholeNumber(value, 0, max);
+  return n.status === 'ok' ? { status: 'ok', minutes: n.value } : n;
 }
 
 /** Minutes for a parsed value, or null (one helper instead of three copies in the UI). */
@@ -64,9 +73,6 @@ export type ParsedAttendees =
 
 /** Attendees field: empty = no capacity filter; must otherwise be a whole number >= 1. */
 export function parseAttendees(value: string): ParsedAttendees {
-  const text = value.trim();
-  if (text === '') return { status: 'empty' };
-  if (!/^\d+$/.test(text)) return { status: 'invalid' };
-  const count = Number(text);
-  return Number.isSafeInteger(count) && count >= 1 ? { status: 'ok', count } : { status: 'invalid' };
+  const n = parseWholeNumber(value, 1, Number.MAX_SAFE_INTEGER);
+  return n.status === 'ok' ? { status: 'ok', count: n.value } : n;
 }
