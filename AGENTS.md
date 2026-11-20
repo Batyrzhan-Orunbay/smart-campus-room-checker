@@ -42,7 +42,7 @@ npm run dev     # http://localhost:5173
 |---|---|
 | `npm test` | all unit/integration tests on Node's built-in runner (Node >= 22.18) |
 | `npm run check:lock` | verify package.json and package-lock.json agree; must pass before proposing any change |
-| `npm run test:ui` | browser behaviour test (needs Playwright + Chromium) |
+| `npm run test:ui` | browser behaviour test (needs `npm ci` + Playwright/Chromium on the machine). If you set `UI_TEST_FALLBACK_MODULES`, say so: results then do not reflect the declared dependencies |
 | `npm run typecheck` | TypeScript, no emit |
 | `npm run lint` | ESLint |
 | `npm run build` | production build into `dist/` (local only) |

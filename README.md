@@ -17,7 +17,7 @@ npm run typecheck  # tsc --noEmit -p tsconfig.app.json
 |---|---|---|
 | `npm test` | All unit + integration tests (`tests/unit/*.test.ts`) on Node's built-in runner | Node >= 22.18, no extra packages |
 | `npm run check:lock` | Fails if `package.json` and `package-lock.json` disagree (so `npm ci` would refuse to install) | Node |
-| `npm run test:ui` | UI behaviour test: builds the app and drives it in headless Chromium | `playwright` + Chromium available on the machine (not a project dependency); see AGENTS.md |
+| `npm run test:ui` | UI behaviour test: builds the app and drives it in headless Chromium | `npm ci`, plus `playwright` + Chromium on the machine (not a project dependency). Without installed modules it stops with an error; `UI_TEST_FALLBACK_MODULES=<node_modules>` runs it against other modules and prints which versions were used |
 
 The test files use Vitest syntax (`describe/it/expect`) through a small adapter in `tests/support/`.
 Vitest itself is not a dependency: adding it is a dependency change that needs approval and must update
