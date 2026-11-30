@@ -45,7 +45,7 @@ const plugins = [{
       b.onLoad({ filter: /.*/, namespace: 'stub' }, () => ({
         contents: `import { createElement } from 'react';
 const I = (p) => createElement('span', { className: (p.className || '') + ' inline-block rounded-sm bg-current opacity-30', 'aria-hidden': true });
-export const AlertTriangle=I, Building2=I, CalendarClock=I, CheckCircle2=I, Clock=I, DoorClosed=I, SearchX=I, SlidersHorizontal=I, Users=I, XCircle=I;`,
+export const AlertTriangle=I, Building2=I, CalendarClock=I, CheckCircle2=I, Clock=I, DoorClosed=I, SearchX=I, SlidersHorizontal=I, Users=I, XCircle=I, Zap=I;`,
         loader: 'js', resolveDir: root,
       }));
     }
