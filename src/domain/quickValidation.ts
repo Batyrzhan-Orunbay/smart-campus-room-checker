@@ -19,7 +19,9 @@ export function parseHHMM(text: string): number | null {
 export function validateQuickInput(startText: string, durationText: string): QuickInput {
   const start = parseHHMM(startText);
   if (start === null) return { ok: false, reason: 'invalid_input', field: 'start' };
-  const duration = Number(durationText);
-  if (durationText === '' || !Number.isInteger(duration)) return { ok: false, reason: 'invalid_input', field: 'duration' };
-  return { ok: true, start, duration };
+  // Fix RF1/RF2 (A6 review): plain digits only. Number() alone accepted "1e2" (100), "0x3C" (60),
+  // "60.0" (60) and turned whitespace into 0. Range (1-120) is still decided by the core layer.
+  const text = String(durationText ?? '').trim();
+  if (!/^\d+$/.test(text) || !Number.isSafeInteger(Number(text))) return { ok: false, reason: 'invalid_input', field: 'duration' };
+  return { ok: true, start, duration: Number(text) };
 }
