@@ -11,7 +11,9 @@ export function quickMessage(d: QuickDecision): string {
     case 'past_start':
       return `The start time must be after NOW = ${formatTime(QUICK_NOW)}.`;
     case 'invalid_duration':
-      return 'The duration must be between 1 and 120 minutes.';
+      return d.pastMidnight
+        ? `The booking must end by 24:00 (requested end ${formatTime(d.end!)} next day).`
+        : 'The duration must be between 1 and 120 minutes.';
     case 'blocked':
       return `${d.roomName} is blocked.`;
     case 'overlap':
