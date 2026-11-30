@@ -1,4 +1,4 @@
-# Smart Campus Room Availability Checker (Assignment #04)
+# Smart Campus Room Availability Checker (Assignment #06)
 
 One-page React + TypeScript (Vite, Tailwind) app. Pick room requirements (attendees, equipment),
 choose one of the matching fictional rooms, and check whether a time interval is free.
@@ -25,7 +25,16 @@ Vitest itself is not a dependency: adding it is a dependency change that needs a
 
 Test files: `ac-regression.test.ts` (34 original Lesson #07 checks), `p09-regression.test.ts` (9 Practice #09 tests),
 `filters.test.ts` (catalog, F1-F4), `validation.test.ts`, `integration.test.ts` (filters -> selection -> check, F5),
-`tests/ui/ui-behavior.test.mjs` (5 browser checks).
+`quickCheck.test.ts` (A6 common suite C1-C9), `quickCheck.review.test.ts` (A6 review regressions RF1-RF5),
+`tests/ui/ui-behavior.test.mjs` (5 browser checks), `tests/ui/quick-check.test.mjs` (C1-C9 + XSS check in the browser).
+
+## A6 feature: Quick check (code-based twin of the Appsmith low-code app)
+Section under the main checker for Room A-101: start time `HH:MM` + duration in whole minutes + "Room blocked" switch,
+fixed demo clock NOW = 09:00 (simulated). Output: Available / Not available (reason) + message; reasons
+`ok, overlap, blocked, past_start, invalid_duration, invalid_input`. Order: invalid_input -> past_start ->
+invalid_duration (1-120, must end by 24:00) -> blocked -> overlap -> ok.
+Layers: `src/domain/quickValidation.ts` (input) -> `src/domain/quickCheck.ts` (rules) -> `src/components/quickText.ts`
++ `QuickCheck.tsx` (output). Run: `npm ci && npm run dev`, scroll to "Quick check"; tests: `npm test`, `npm run test:ui`.
 
 ## Rules
 - AC1 0 <= start < end <= 1440, start strictly after the current time. AC2 max 120 minutes (120 ok, 121 rejected).
@@ -46,4 +55,5 @@ src/components/*             presentation only: RoomFilters, RoomSelect, NumberF
 
 ## Versions
 - Initial version: git tag `a4-initial` (Assignment #03 final + Practice #09 tests).
-- Final version: branch `main` (see `git log`).
+- Assignment #05 final: tag `a5-final` = `a6-baseline`.
+- Assignment #06: tag `a6-v1` (feature before review), tag `a6-final` (after review fixes). See `git log`.
