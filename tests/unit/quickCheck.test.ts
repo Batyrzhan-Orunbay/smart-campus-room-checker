@@ -28,6 +28,11 @@ describe('A6 common suite (identical to the low-code test table)', () => {
   it('C5 boundary: duration 121 -> invalid_duration', () => {
     expect(run('11:30', '121').reason).toBe('invalid_duration');
   });
+  it('Issue #2 regression: 121 minutes names the limit and the requested length; 0 and 120 unchanged', () => {
+    expect(run('11:30', '121')).toEqual({ reason: 'invalid_duration', heading: 'Not available (invalid_duration)', message: 'Bookings can be at most 120 minutes. You asked for 121 minutes.' });
+    expect(run('11:30', '0').message).toBe('The duration must be between 1 and 120 minutes.');
+    expect(run('14:00', '120').reason).toBe('ok');
+  });
   it('C6 past start: 08:30 / 60 -> past_start', () => {
     expect(run('08:30', '60')).toEqual({ reason: 'past_start', heading: 'Not available (past_start)', message: 'The start time must be after NOW = 09:00.' });
   });
