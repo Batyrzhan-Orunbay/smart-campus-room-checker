@@ -37,7 +37,7 @@ test('C1-C9 in the browser match the common test table', async () => {
   assert.equal(await check('13:30', '60', false, 'C2'), 'Not available (overlap): Overlaps Faculty Meeting (13:00-14:00).');
   assert.equal(await check('11:30', '60', true, 'C3'), 'Not available (blocked): Room A-101 is blocked.');
   assert.equal(await check('11:30', '0', false, 'C4'), 'Not available (invalid_duration): The duration must be between 1 and 120 minutes.');
-  assert.equal(await check('11:30', '121', false, 'C5'), 'Not available (invalid_duration): The duration must be between 1 and 120 minutes.');
+  assert.equal(await check('11:30', '121', false, 'C5'), 'Not available (invalid_duration): Bookings can be at most 120 minutes. You asked for 121 minutes.');
   assert.equal(await check('08:30', '60', false, 'C6'), 'Not available (past_start): The start time must be after NOW = 09:00.');
   assert.equal(await check('10:00', '60', false, 'C7'), 'Available: Room A-101 is available.');
   assert.equal(await check('', '', false, 'C8'), 'Not available (invalid_input): Enter a start time as HH:MM (24-hour), e.g. 11:30.');
